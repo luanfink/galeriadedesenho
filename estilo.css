@@ -1,0 +1,325 @@
+*{
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    font-family: 'Candara', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* fundo */
+body{
+    background-image: url(./imagens/fundo.jpg); /*imagem de fundo*/
+    background-repeat: repeat; /*repete se não preencher*/
+    background-size: cover; /*preenche o fundo com a imagem*/
+    background-position: center; /*centraliza a imagem*/
+    color: #fff;
+}
+
+
+/********************Cabeçalho******************/
+.navegacao{
+    position: fixed; /* fica a posição no top ao decorrer da tela*/
+    top: 0; /*garantir que fique grudado em cima */
+    background: rgba(15,23,42,0.8); /*deixa transparente o fundo*/
+    width: 100%; /* o fundo fica 100% a largura da tela*/
+    padding: 1.5rem;
+    border: none;
+    z-index: 150;
+}
+
+.menu{
+    justify-content: center;
+    display: flex; /*vai alinhar um ao lado do outro*/
+    list-style: none; /*remove a bolinha de lista*/
+    gap: 3rem; /*espaçamento entre a lista*/
+}
+
+.menu-link{
+    text-decoration: none; /* remove a linha que fica abaixo*/
+    color: floralwhite; /*cor da fonte */
+    font-weight: 500; /*famoso negrito*/
+    position: relative; /*relative permitem pequenas customizações */
+    padding-inline: 0.5rem 0;
+    padding: 0.3rem;
+}
+/* after -> depois / before -> antes */
+.menu-link::after{ /*faz tipo uma relação com o botão*/
+    content: '';
+    height: 3px;
+    width: 0;
+    position: absolute; /* fica exatamente aonde eu por */
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #040246,#0e06f5);
+    transition: width 0.5s ease;
+}
+/*quando o mouse passar por cima ele vai aparecer*/
+.menu-link:hover::after{ /*hover siginifaca quando o mouse passar por cima*/
+    width: 100%; /*vai aparecer 100%*/
+}
+
+.cabecalho{
+    min-height: 100vh; /*tamanho da tela do cabecalho*/
+    display: flex; 
+    justify-content: center;
+    align-items: center; /*centraliza os itens*/
+    flex-direction: column; /*direção que os itens vão ficar */
+    padding: 10rem;
+}
+
+/****************Apresentação************************/
+.foto-perfil{
+    width: 200px;
+    height: 200px;
+    box-shadow: 0 0 20px rgba(15,23,42,0.3); /*direção e cor da sombra da borda*/
+    border-radius: 50%; /*arredonda a borda da foto */
+    border: 4px solid; /*borda*/
+    box-shadow: 0 0  15px 5px #0e06f5;
+    animation: flutuar 10s ease-in-out infinite;
+}
+
+.nome{
+    font-size: 3.5rm; /*tamanho da fonte*/
+    font-weight: bold;
+    margin: 10px;
+}
+
+.p-cabecalho{
+    font-size: 2rem;
+
+}
+
+/*******************edição do sobre************************/
+.sobre{
+    padding: 3rem 2rem;
+}
+
+.sobre-titulo{
+    margin-top: 8rem;
+    font-size: 3rem;
+    text-align: center;
+    text-shadow: 4px 4px 12px #130bf6, 0px 0px 50px #ffffff;
+    padding-bottom: 1rem;
+}
+
+.sobre-caixa{
+    padding: 2rem;
+    max-width: 800px; /*para não aumentar a caixa*/
+    margin: 0 auto; /*centralizar*/
+    border-radius: 16px;
+    border: 1px solid  rgba(15,23,42,0.8);
+    margin-bottom: 20px;
+    background: rgba(15,23,42,0.5);
+    backdrop-filter: blur(20px);
+    margin-bottom: 9.2rem;
+    box-shadow: 0 0  15px 5px #0e06f5;
+    
+}
+
+.p-sobre{
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/********** edição titulo **************/
+.titulo { 
+    position: relative;
+    padding: 1rem 0;
+    width: 100%;
+    
+}
+
+.borda-titulo{
+    background: rgba(15,23,42,0.5);
+    margin-top: 3.2rem;
+    padding: 2rem 0;
+    width: 100%;
+    box-shadow: 0 0  15px 5px #0e06f5;
+}
+
+.p-titulo{
+    color: #fff; /*Define a cor do texto como branco.*/
+    text-align: center; /*Centraliza o texto horizontalmente dentro do elemento.*/
+    font-size: 3rem; /*Define o tamanho da fonte como 8.5% da largura da viewport, tornando o texto responsivo ao tamanho da tela.*/
+    text-shadow: 4px 4px 12px #130bf6, 0px 0px 50px #ffffff;
+    font-weight: 1000;
+    
+}
+
+/*******************OS DESENHOS COM FLEXBOX*************************/
+
+.container {
+  display: flex; /*transforma o elemento com classe .container em um contêiner flex, ou seja, seus filhos serão organizados segundo o modelo flexbox*/
+  flex-wrap: wrap; /*permite que os itens flex quebrem para múltiplas linhas, ou seja, se não couberem todos em uma única fileira, eles "quebram" para outra linha.*/
+  justify-content: space-evenly; /*distribui os itens dentro do contêiner com espaços iguais entre eles, incluindo as bordas laterais. Ou seja, o espaço disponível no eixo principal (linha, por padrão) é dividido igualmente antes, entre e depois dos itens.*/
+  gap: 2vw; /*cria um espaçamento fixo de 2% da largura da viewport entre os itens, definindo um espaço uniforme tanto entre linhas quanto entre colunas.*/
+  padding: 8vw 5vw; /*adiciona um espaçamento interno ao redor do contêiner de 5% da largura da viewport nas bordas superior, inferior, esquerda e direita, afastando os conteúdos das bordas do contêiner.*/
+}
+
+/* edita a imagem  */
+.galeria{
+    width: 200px; /*Define a largura do elemento*/
+    border: 10px solid  #fff; /*Adiciona uma borda sólida branca*/
+    border-radius: 16px;
+    box-shadow: 5px 5px 5px #0e06f5; /*Cria uma sombra em volta da caixa, deslocada 5px à direita e 5px para baixo, com desfoque de 5px*/
+    flex-grow: 1; /*Faz com que o elemento cresça, ocupando o espaço restante disponível dentro de um contêiner*/
+    transition: transform 1s cubic-bezier(.33,1.55,.52,.98); /*animação*/ 
+}
+/* Almentar a scala quando passa por cima */
+.galeria:hover{ /*usado para aplicar estilos especiais a um elemento quando o mouse passa por cima dele.*/
+    transform: scale(1.3); /*Quando o mouse passa por cima do item, ele aumenta o tamanho (escala)*/
+    box-shadow: 0 0 30px #130bf6cc, 0 0 20px #fff4;/*Adiciona duas sombras externas à caixa do elemento quando está em hover: 0 0 30px #130bf6cc cria uma sombra azul forte (com transparência) mais afastada; 0 0 20px #fff4 cria uma sombra branca mais suave ao redor.*/
+    filter: brightness(1.2) saturate(1.4); /*Aplica filtros à imagem, aumentando o brilho em 20% (brightness(1.2)) e a saturação das cores em 40% (saturate(1.4)).*/
+    z-index: 1; /*posição*/
+}
+
+/* encaixa a imagem inteira */
+.galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*************** CONTATO ******************47**/
+
+.contato{
+    padding: 8rem 6rem;
+    z-index: 200;   
+}
+
+.contato-titulo{
+    color: #fff; /*Define a cor do texto como branco.*/
+    text-align: center; /*Centraliza o texto horizontalmente dentro do elemento.*/
+    font-size: 2.5rem; /*Define o tamanho da fonte como 8.5% da largura da viewport, tornando o texto responsivo ao tamanho da tela.*/
+    text-shadow: 4px 4px 12px #130bf6, 0px 0px 50px #ffffff;
+    padding: 1rem 0;
+}
+
+.formulario-contato{
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(15,23,42,0.5);
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    border: 1px solid ;
+    border-radius: 32px;
+    box-shadow: 0 0  15px 5px #0e06f5;
+}
+
+
+.campo-form{
+    color: #fff;
+    width: 100%;
+    padding: 1rem;
+    background: rgba(15,23,42,0.5);
+    border-radius:8px;
+    outline: none;
+    max-width: 100%;
+    max-height: 10%;
+    
+}
+
+.campo-form:focus{
+    border-color: #0e06f5;
+    box-shadow: 0 0  10px #0e06f5;
+}
+
+.grupo-form{
+    margin-bottom: 1.5rem;
+}
+
+/*Botão whatsApp*/
+.botao-form{
+    color: #fff;
+    background-color: #130bf6;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.5 ease;
+}
+
+.botao-form:hover{
+    transform: translateY(-4px) ;
+    box-shadow: 0 0  15px #0e06f5;
+}
+/* Fim botão whatsApp */
+
+/* mudar o placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #ffffff; /*cor*/
+    opacity: 1;     /* garante visibilidade total */
+    font-size: 1rem;
+}
+
+
+/*Rodapé*/
+.rodape {   
+    z-index: 201; /*Define a ordem de empilhamento do elemento. Quanto maior o valor, mais "em cima" do resto ele aparece */         
+    background: linear-gradient(180deg, #040246 0%, #000000 100%); /*Cria um fundo com gradiente linear do azul escuro*/
+    color: #fff; /*Define a cor do texto como branco.*/
+    text-align: center; /*Centraliza o texto horizontalmente dentro do elemento.*/
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.667);   
+    padding: 3vw 1vw; /*Adiciona espaçamento interno de 2% da largura da tela no topo/baixo e 1% na esquerda/direita, ajudando a afastar o conteúdo das bordas.*/
+    margin-top: 5rem; /*Adiciona uma margem superior de 5% da largura da tela, separando o rodapé do conteúdo acima.*/
+    font-size: 1.5rem; /*Define o tamanho da fonte como 1.5% da largura da tela, deixando o texto responsivo.*/
+     /*Espaça as letras em 1 pixel, deixando o texto mais arejado.*/
+    position:relative; /*Permite que o elemento sirva de referência para filhos absolutamente posicionados e habilita o uso de z-index.*/  
+    box-shadow: 0 0  15px 5px #0e06f5;
+}
+
+.frase-inicial{
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    padding: 0.3rem 0;
+}
+
+.frase-apresentacao{
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    
+
+}
+
+.frase-final{
+    padding: 0.5rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    
+}
+
+
+
+.particulas{
+    position:fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0.5;
+    background: radial-gradient(circle at 10% 20%, rgb(94, 172, 255) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgb(94, 172, 255) 0%, transparent 20%);
+}
+
+/*Animação da foto*/
+
+@keyframes flutuar{
+    0%, 100%{
+        transform: translateY(0);
+    }
+    25%{
+        transform: translateX(-40px);
+    }
+    50%{
+        transform: translateY(-20px);
+    }
+    75%{
+        transform: translateX(20px);
+    }
+}
